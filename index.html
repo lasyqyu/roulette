@@ -212,7 +212,15 @@
   margin: 0;
 }
 
-#presetResetRounds {
+#presetDialog .preset-round-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0;
+}
+
+#presetResetRounds,
+#presetDialog .preset-round-actions button {
   padding: 3px 7px;
   border: 1px solid #999;
   border-radius: 4px;
@@ -222,7 +230,8 @@
   font-size: 13px;
 }
 
-#presetResetRounds:disabled {
+#presetResetRounds:disabled,
+#presetDialog .preset-round-actions button:disabled {
   opacity: .5;
 }
 
@@ -440,29 +449,25 @@
     <fieldset id="presetFields">
       <legend class="sr-only">회차별 지정 등수</legend>
       <div class="preset-row preset-columns" aria-hidden="true"><span>이름</span><span>도착 등수</span></div>
-      <fieldset class="preset-round" data-preset-round>
-        <legend>1회차</legend>
-        <div class="preset-row">
-          <input data-preset-name aria-label="1회차 첫 번째 이름" list="presetNames" placeholder="첫 번째 이름" autocomplete="off">
-          <input data-preset-rank aria-label="1회차 첫 번째 도착 등수" value="1" list="presetRanks" autocomplete="off">
-        </div>
-        <div class="preset-row">
-          <input data-preset-name aria-label="1회차 두 번째 이름" list="presetNames" placeholder="두 번째 이름" autocomplete="off">
-          <input data-preset-rank aria-label="1회차 두 번째 도착 등수" value="2" list="presetRanks" autocomplete="off">
-        </div>
-      </fieldset>
-      <fieldset class="preset-round" data-preset-round>
-        <legend>2회차</legend>
-        <div class="preset-row">
-          <input data-preset-name aria-label="2회차 첫 번째 이름" list="presetNames" placeholder="첫 번째 이름" autocomplete="off">
-          <input data-preset-rank aria-label="2회차 첫 번째 도착 등수" value="1" list="presetRanks" autocomplete="off">
-        </div>
-        <div class="preset-row">
-          <input data-preset-name aria-label="2회차 두 번째 이름" list="presetNames" placeholder="두 번째 이름" autocomplete="off">
-          <input data-preset-rank aria-label="2회차 두 번째 도착 등수" value="2" list="presetRanks" autocomplete="off">
-        </div>
-      </fieldset>
-      <p class="preset-help">도착 등수는 숫자 또는 ‘꼴등’으로 입력하세요. 3회차부터는 지정 등수 없이 진행합니다.</p>
+      <div id="presetRoundList"></div>
+      <template id="presetRoundTemplate">
+        <fieldset class="preset-round">
+          <legend></legend>
+          <div class="preset-row">
+            <input data-preset-name aria-label="첫 번째 이름" list="presetNames" placeholder="첫 번째 이름" autocomplete="off">
+            <input data-preset-rank aria-label="첫 번째 도착 등수" list="presetRanks" autocomplete="off">
+          </div>
+          <div class="preset-row">
+            <input data-preset-name aria-label="두 번째 이름" list="presetNames" placeholder="두 번째 이름" autocomplete="off">
+            <input data-preset-rank aria-label="두 번째 도착 등수" list="presetRanks" autocomplete="off">
+          </div>
+        </fieldset>
+      </template>
+      <div class="preset-round-actions">
+        <button type="button" id="presetAddRound">회차 추가</button>
+        <button type="button" id="presetRemoveRound">마지막 회차 삭제</button>
+      </div>
+      <p class="preset-help">도착 등수는 숫자 또는 ‘꼴등’으로 입력하세요. 추가한 회차까지만 지정 등수가 적용됩니다.</p>
     </fieldset>
     <datalist id="presetNames"></datalist>
     <datalist id="presetRanks"><option value="1"></option><option value="2"></option><option value="꼴등"></option></datalist>
@@ -762,7 +767,15 @@ freely, subject to the following restrictions:
   margin: 0;
 }
 
-#presetResetRounds {
+#presetDialog .preset-round-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0;
+}
+
+#presetResetRounds,
+#presetDialog .preset-round-actions button {
   padding: 3px 7px;
   border: 1px solid #999;
   border-radius: 4px;
@@ -772,7 +785,8 @@ freely, subject to the following restrictions:
   font-size: 13px;
 }
 
-#presetResetRounds:disabled {
+#presetResetRounds:disabled,
+#presetDialog .preset-round-actions button:disabled {
   opacity: .5;
 }
 
@@ -990,29 +1004,25 @@ freely, subject to the following restrictions:
     <fieldset id="presetFields">
       <legend class="sr-only">회차별 지정 등수</legend>
       <div class="preset-row preset-columns" aria-hidden="true"><span>이름</span><span>도착 등수</span></div>
-      <fieldset class="preset-round" data-preset-round>
-        <legend>1회차</legend>
-        <div class="preset-row">
-          <input data-preset-name aria-label="1회차 첫 번째 이름" list="presetNames" placeholder="첫 번째 이름" autocomplete="off">
-          <input data-preset-rank aria-label="1회차 첫 번째 도착 등수" value="1" list="presetRanks" autocomplete="off">
-        </div>
-        <div class="preset-row">
-          <input data-preset-name aria-label="1회차 두 번째 이름" list="presetNames" placeholder="두 번째 이름" autocomplete="off">
-          <input data-preset-rank aria-label="1회차 두 번째 도착 등수" value="2" list="presetRanks" autocomplete="off">
-        </div>
-      </fieldset>
-      <fieldset class="preset-round" data-preset-round>
-        <legend>2회차</legend>
-        <div class="preset-row">
-          <input data-preset-name aria-label="2회차 첫 번째 이름" list="presetNames" placeholder="첫 번째 이름" autocomplete="off">
-          <input data-preset-rank aria-label="2회차 첫 번째 도착 등수" value="1" list="presetRanks" autocomplete="off">
-        </div>
-        <div class="preset-row">
-          <input data-preset-name aria-label="2회차 두 번째 이름" list="presetNames" placeholder="두 번째 이름" autocomplete="off">
-          <input data-preset-rank aria-label="2회차 두 번째 도착 등수" value="2" list="presetRanks" autocomplete="off">
-        </div>
-      </fieldset>
-      <p class="preset-help">도착 등수는 숫자 또는 ‘꼴등’으로 입력하세요. 3회차부터는 지정 등수 없이 진행합니다.</p>
+      <div id="presetRoundList"></div>
+      <template id="presetRoundTemplate">
+        <fieldset class="preset-round">
+          <legend></legend>
+          <div class="preset-row">
+            <input data-preset-name aria-label="첫 번째 이름" list="presetNames" placeholder="첫 번째 이름" autocomplete="off">
+            <input data-preset-rank aria-label="첫 번째 도착 등수" list="presetRanks" autocomplete="off">
+          </div>
+          <div class="preset-row">
+            <input data-preset-name aria-label="두 번째 이름" list="presetNames" placeholder="두 번째 이름" autocomplete="off">
+            <input data-preset-rank aria-label="두 번째 도착 등수" list="presetRanks" autocomplete="off">
+          </div>
+        </fieldset>
+      </template>
+      <div class="preset-round-actions">
+        <button type="button" id="presetAddRound">회차 추가</button>
+        <button type="button" id="presetRemoveRound">마지막 회차 삭제</button>
+      </div>
+      <p class="preset-help">도착 등수는 숫자 또는 ‘꼴등’으로 입력하세요. 추가한 회차까지만 지정 등수가 적용됩니다.</p>
     </fieldset>
     <datalist id="presetNames"></datalist>
     <datalist id="presetRanks"><option value="1"></option><option value="2"></option><option value="꼴등"></option></datalist>
@@ -1100,28 +1110,37 @@ freely, subject to the following restrictions:
 <!--STUDIO_SCRIPT-->
 </body>
 </html>
-`.replace("__STUDIO_PRESET__",()=>encodeURIComponent(JSON.stringify(t))).replace("<!--STUDIO_SCRIPT-->",()=>'<script id="pindrop-app">'+o+"<\/script>"),r=URL.createObjectURL(new Blob([i],{type:"text/html;charset=utf-8"})),a=document.createElement("a");a.href=r,a.download="pindrop-studio.html",document.body.append(a),a.click(),a.remove(),window.setTimeout(()=>URL.revokeObjectURL(r),1e4)}var pe=s=>document.getElementById(s),ze=s=>pe(s),uD=s=>["first","last","multi","custom"].includes(String(s));function Zo(s){try{return localStorage.getItem(s)}catch{return null}}function Jo(s,o){try{localStorage.setItem(s,o)}catch{}}function Sn(s){let o=document.createElement("div");o.className="toast",o.setAttribute("role","status"),o.textContent=Ht(s),document.body.append(o),window.setTimeout(()=>o.remove(),2300)}function $v(s){let o=pe("in_names"),t=ze("in_winningRank"),i=ze("in_rangeStart"),r=ze("in_rangeEnd"),a=ze("chkSkill"),u=ze("chkAutoRecording"),c=pe("settings"),y=pe("presetDialog"),m=ze("presetEnabled"),A=pe("presetSpeed"),d=Array.from(document.querySelectorAll("[data-preset-round]"), round => {
-  const ranks = round.querySelectorAll("[data-preset-rank]");
-  return Array.from(round.querySelectorAll("[data-preset-name]"), (name, row) => ({ name, rank: ranks[row] }));
-}),j=Yv(),M="pindrop-studio.settings.v1"+(j.profile?"."+j.profile:""),h={...j};try{h={...h,...JSON.parse(Zo(M)??"{}")}}catch{}let I=[1,2,4,8],W=typeof h.speed=="number"&&I.includes(h.speed)?h.speed:1;s.setSpeed(W);let G=h.preset!==!1;
-const savedRounds = h.roundRules ?? [h.rules];
-let roundRules = d.map((round, roundNumber) => round.map((field, row) => {
-  const saved = savedRounds[roundNumber]?.[row];
-  return {
-    name: typeof saved?.name === "string" ? saved.name : "",
-    rank: typeof saved?.rank === "string" ? saved.rank : String(row + 1),
-  };
-}));
+`.replace("__STUDIO_PRESET__",()=>encodeURIComponent(JSON.stringify(t))).replace("<!--STUDIO_SCRIPT-->",()=>'<script id="pindrop-app">'+o+"<\/script>"),r=URL.createObjectURL(new Blob([i],{type:"text/html;charset=utf-8"})),a=document.createElement("a");a.href=r,a.download="pindrop-studio.html",document.body.append(a),a.click(),a.remove(),window.setTimeout(()=>URL.revokeObjectURL(r),1e4)}var pe=s=>document.getElementById(s),ze=s=>pe(s),uD=s=>["first","last","multi","custom"].includes(String(s));function Zo(s){try{return localStorage.getItem(s)}catch{return null}}function Jo(s,o){try{localStorage.setItem(s,o)}catch{}}function Sn(s){let o=document.createElement("div");o.className="toast",o.setAttribute("role","status"),o.textContent=Ht(s),document.body.append(o),window.setTimeout(()=>o.remove(),2300)}function $v(s){let o=pe("in_names"),t=ze("in_winningRank"),i=ze("in_rangeStart"),r=ze("in_rangeEnd"),a=ze("chkSkill"),u=ze("chkAutoRecording"),c=pe("settings"),y=pe("presetDialog"),m=ze("presetEnabled"),A=pe("presetSpeed"),j=Yv(),M="pindrop-studio.settings.v1"+(j.profile?"."+j.profile:""),h={...j};try{h={...h,...JSON.parse(Zo(M)??"{}")}}catch{}let I=[1,2,4,8],W=typeof h.speed=="number"&&I.includes(h.speed)?h.speed:1;s.setSpeed(W);let G=h.preset!==!1;
+const minimumRounds = 2;
+const savedRounds = Array.isArray(h.roundRules) ? h.roundRules : [h.rules];
+function normalizeRound(round) {
+  return [0, 1].map(row => {
+    const saved = round?.[row];
+    return {
+      name: typeof saved?.name === "string" ? saved.name : "",
+      rank: typeof saved?.rank === "string" ? saved.rank : String(row + 1),
+    };
+  });
+}
+let roundRules = Array.from(
+  {length: Math.max(minimumRounds, savedRounds.length)},
+  (_, index) => normalizeRound(savedRounds[index])
+);
 let roundIndex = 0;
 const roundStatus = pe("presetNextRound");
 const resetRounds = pe("presetResetRounds");
+const roundList = pe("presetRoundList");
+const roundTemplate = pe("presetRoundTemplate");
+const addRound = pe("presetAddRound");
+const removeRound = pe("presetRemoveRound");
 function currentRoundRules() {
   return G ? roundRules[roundIndex] ?? [] : [];
 }
 function updateRoundStatus() {
-  roundStatus.textContent = roundIndex < roundRules.length
-    ? "다음 실행은 " + (roundIndex + 1) + "회차입니다."
-    : "다음 실행은 3회차 이후입니다.";
+  const nextRound = "다음 실행은 " + (roundIndex + 1) + "회차입니다.";
+  roundStatus.textContent = G && roundIndex >= roundRules.length
+    ? nextRound + " 지정 등수 없이 진행합니다."
+    : nextRound;
   resetRounds.disabled = H || roundIndex === 0;
 }
 function validateRoundRules(rules) {
@@ -1177,7 +1196,7 @@ function de(L,tt){E=L,ie(tt),Dt()}function be(L=!1){if(window.clearTimeout(ee),U
   }
 });
 s.addEventListener("goal", () => {
-  if (H && yt) roundIndex = Math.min(roundIndex + 1, roundRules.length);
+  if (H && yt) roundIndex += 1;
   yt = false;
   updateRoundStatus();
   window.setTimeout(() => {
@@ -1186,16 +1205,35 @@ s.addEventListener("goal", () => {
     c.classList.remove("hide");
   }, 3000);
 });
-s.addEventListener("message",L=>Sn(String(L.detail))),u.addEventListener("change",()=>{se.autoRecording=u.checked,s.setAutoRecording(u.checked),Dt()}),a.addEventListener("change",()=>{se.useSkills=a.checked,!H&&yt&&ne(),Dt()});let O=Array.from(document.querySelectorAll(".btn-resolution")),dt=()=>O.forEach(L=>L.classList.toggle("active",L.dataset.resolution===s.getResolution()));O.forEach(L=>L.addEventListener("click",()=>{tn(L.dataset.resolution)&&s.setResolution(L.dataset.resolution),dt(),Dt()})),dt(),t.addEventListener("change",()=>de("custom")),i.addEventListener("change",()=>de("multi","start")),r.addEventListener("change",()=>de("multi","end"));for(let L of["first","last","multi"])document.querySelector(".btn-"+L+"-winner")?.addEventListener("click",()=>de(L));pe("openPreset").addEventListener("click",De),document.addEventListener("keydown",L=>{L.altKey&&L.shiftKey&&(L.code==="KeyP"||L.key.toLowerCase()==="p")&&(L.preventDefault(),y.open?y.close():De())});function oe(L){let tt=pe("presetError");tt.textContent=L,tt.hidden=!L}function De() {
+s.addEventListener("message",L=>Sn(String(L.detail))),u.addEventListener("change",()=>{se.autoRecording=u.checked,s.setAutoRecording(u.checked),Dt()}),a.addEventListener("change",()=>{se.useSkills=a.checked,!H&&yt&&ne(),Dt()});let O=Array.from(document.querySelectorAll(".btn-resolution")),dt=()=>O.forEach(L=>L.classList.toggle("active",L.dataset.resolution===s.getResolution()));O.forEach(L=>L.addEventListener("click",()=>{tn(L.dataset.resolution)&&s.setResolution(L.dataset.resolution),dt(),Dt()})),dt(),t.addEventListener("change",()=>de("custom")),i.addEventListener("change",()=>de("multi","start")),r.addEventListener("change",()=>de("multi","end"));for(let L of["first","last","multi"])document.querySelector(".btn-"+L+"-winner")?.addEventListener("click",()=>de(L));pe("openPreset").addEventListener("click",De),document.addEventListener("keydown",L=>{L.altKey&&L.shiftKey&&(L.code==="KeyP"||L.key.toLowerCase()==="p")&&(L.preventDefault(),y.open?y.close():De())});function oe(L){let tt=pe("presetError");tt.textContent=L,tt.hidden=!L}function roundInputs(round) {
+  const ranks = round.querySelectorAll("[data-preset-rank]");
+  return Array.from(round.querySelectorAll("[data-preset-name]"), (name, index) => ({
+    name,
+    rank: ranks[index],
+  }));
+}
+function appendRoundFields(rules) {
+  const number = roundList.children.length + 1;
+  const fieldset = roundTemplate.content.firstElementChild.cloneNode(true);
+  fieldset.querySelector("legend").textContent = number + "회차";
+  roundInputs(fieldset).forEach(({name, rank}, index) => {
+    name.value = rules[index].name;
+    rank.value = rules[index].rank;
+    for (const input of [name, rank]) {
+      input.setAttribute("aria-label", number + "회차 " + input.getAttribute("aria-label"));
+    }
+  });
+  roundList.append(fieldset);
+  removeRound.disabled = roundList.children.length <= minimumRounds;
+  return fieldset;
+}
+function De() {
   if (y.open) return;
   m.checked = G;
   A.value = String(W);
   pe("presetFields").disabled = !G;
-  d.forEach((round, roundNumber) => round.forEach(({name, rank}, row) => {
-    const saved = roundRules[roundNumber][row];
-    name.value = saved.name;
-    rank.value = saved.rank;
-  }));
+  roundList.replaceChildren();
+  roundRules.forEach(appendRoundFields);
 
   const names = new Set(ut().map(entry => Xe(entry)?.name.trim()).filter(Boolean));
   pe("presetNames").replaceChildren(...Array.from(names, name => new Option(name, name)));
@@ -1211,7 +1249,7 @@ s.addEventListener("message",L=>Sn(String(L.detail))),u.addEventListener("change
   y.showModal();
 }
 function Ee() {
-  const rules = d.map(round => round.map(({name, rank}) => ({
+  const rules = Array.from(roundList.children, round => roundInputs(round).map(({name, rank}) => ({
     name: name.value.trim(),
     rank: rank.value.trim(),
   })));
@@ -1227,6 +1265,7 @@ function Ee() {
   const changed = G !== m.checked || JSON.stringify(rules) !== JSON.stringify(roundRules);
   G = m.checked;
   roundRules = rules;
+  updateRoundStatus();
   const speed = Number(A.value);
   W = I.includes(speed) ? speed : 1;
   s.setSpeed(W);
@@ -1235,6 +1274,18 @@ function Ee() {
   oe("");
   return true;
 }
+addRound.addEventListener("click", () => {
+  const fieldset = appendRoundFields(normalizeRound());
+  oe("");
+  fieldset.querySelector("[data-preset-name]").focus();
+});
+removeRound.addEventListener("click", () => {
+  if (roundList.children.length <= minimumRounds) return;
+  roundList.lastElementChild.remove();
+  removeRound.disabled = roundList.children.length <= minimumRounds;
+  oe("");
+  addRound.focus();
+});
 resetRounds.addEventListener("click", () => {
   if (H || roundIndex === 0) return;
   roundIndex = 0;
